@@ -1,15 +1,16 @@
-use std::io;
+use sha3::{Digest, Sha3_512};
+use std::io::{self, Write};
 
 fn main() {
-    println!("Guess the number!");
+    print!("Enter text: ");
+    io::stdout().flush().expect("Failed to flush prompt");
 
-    println!("Please input your guess.");
-
-    let mut guess = String::new();
-
+    let mut input = String::new();
     io::stdin()
-        .read_line(&mut guess)
-        .expect("Failed to read line");
+        .read_line(&mut input)
+        .expect("Failed to read input");
 
-    println!("You guessed: {guess}");
+    let input = input.trim_end_matches(&['\r', '\n'][..]);
+    let digest = Sha3_512::digest(input.as_bytes());
+    println!("SHA3-512: {digest:x}");
 }
